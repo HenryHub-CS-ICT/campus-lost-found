@@ -72,12 +72,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
     </div>
 
-    <br>
-    <br>
-    <br>
     
 <!-- Universal loading spinner -->
-<div id="spinner" class="spinner" style="display:none;"></div>
+<div id="spinner" class="spinner"></div>
 
 <!-- Universal footer -->
 <?php include "includes/footer.php"; ?>

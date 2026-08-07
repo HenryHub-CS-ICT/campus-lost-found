@@ -18,7 +18,7 @@ if ($type === "lost") {
     $stmt->bind_param("i", $id);
     $stmt->execute();
 
-} elseif ($type === "found") {
+} elseif ($type === "found") { // strict comparison using === compares both value & type.
 
     // Delete related claims first
     // owing to ref integrity in the SQL since claims.found_id references found_items.found_id,
@@ -41,6 +41,12 @@ if ($type === "lost") {
     $stmt->execute();
 } else {
     die("Invalid type");
+}
+
+if (isset($_GET["ajax"])) {
+    header('Content-Type: application/json');
+    echo json_encode(["status" => "success", "message" => "Item deleted successfully", "type" => $type, "id" => $id]);
+    exit();
 }
 
 if ($type === "lost") {

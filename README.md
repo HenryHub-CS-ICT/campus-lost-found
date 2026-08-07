@@ -93,7 +93,7 @@ Run project:
 
 Authentication
     Session-based login system
-    Role-based access control (Use the DB for the Super Admin & all other users' credentials):
+    Role-based access control. Best you 1st log in as Super Admin (username) with email superadmin@gmail.com & password superadmin (Use the DB for the Super Admin & all other users' credentials):
         Student
         Admin
         Super Admin

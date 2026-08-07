@@ -153,9 +153,8 @@ $user = $stmt->get_result()->fetch_assoc();
     </div>
 
 <!-- Universal loading spinner -->
-<div id="spinner" class="spinner" style="display:none;"></div>
+<div id="spinner" class="spinner"></div>
 
 <!-- Universal footer -->
 <?php include "includes/footer.php"; ?>
-
 

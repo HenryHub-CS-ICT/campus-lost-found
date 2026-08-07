@@ -42,6 +42,17 @@ if (isset($_GET["action"]) && isset($_GET["claim_id"])) {
             $stmt2->execute();
         }
 
+        if (isset($_GET["ajax"])) {
+            header('Content-Type: application/json');
+            echo json_encode([
+                "status" => "success",
+                "message" => "Claim status updated to " . $action,
+                "action" => $action,
+                "claim_id" => $claim_id
+            ]);
+            exit();
+        }
+
         header("Location: claims.php");
         exit();
     }
@@ -84,76 +95,79 @@ $claims = $stmt->get_result();
 
     <h1>Claims Received</h1>
 
-    <div class="items-grid">
+    <div id="ajax-container">
+        <div class="items-grid">
 
-        <?php while ($row = $claims->fetch_assoc()) { ?>
+            <?php while ($row = $claims->fetch_assoc()) { ?>
 
-        <div class="item-card">
+            <div class="item-card" id="claim-card-<?php echo $row['claim_id']; ?>">
 
-            <h3><?php echo $row["title"]; ?></h3>
-            <?php if (!empty($row["image"])) { ?>
-                <img src="uploads/<?php echo $row["image"]; ?>" width="150">
-            <?php } ?>
+                <h3><?php echo htmlspecialchars($row["title"]); ?></h3>
+                <?php if (!empty($row["image"])) { ?>
+                    <img src="uploads/<?php echo $row["image"]; ?>" width="150" alt="Item Image">
+                <?php } ?>
 
-            <p>
-                <strong>Claimant:</strong>
-                <?php echo $row["fullname"]; ?>
-            </p>
+                <p>
+                    <strong>Claimant:</strong>
+                    <?php echo htmlspecialchars($row["fullname"]); ?>
+                </p>
 
-            <p>
-                <strong>Message:</strong>
-                <?php echo $row["message"]; ?>
-            </p>
+                <p>
+                    <strong>Message:</strong>
+                    <?php echo htmlspecialchars($row["message"]); ?>
+                </p>
 
-            <p>
-                <strong>Status:</strong>
-                <span class="status-badge status-<?php echo $row['status']; ?>">
-                    <?php echo $row['status']; ?>
-                </span>
-            </p>
+                <p>
+                    <strong>Status:</strong>
+                    <span class="status-badge status-<?php echo $row['status']; ?>">
+                        <?php echo $row['status']; ?>
+                    </span>
+                </p>
 
-            <p>
-                <strong>Submitted:</strong>
-                <?php echo $row["created_at"]; ?>
-            </p>
+                <p>
+                    <strong>Submitted:</strong>
+                    <?php echo htmlspecialchars($row["created_at"]); ?>
+                </p>
 
-            <?php if ($row["status"] == "pending") { ?>
+                <div class="claim-actions">
+                <?php if ($row["status"] == "pending") { ?>
 
-                <a href="claims.php?action=approved&claim_id=<?php echo $row['claim_id']; ?>"
-                class="action-link action-approve">
-                    Approve
-                </a> 
+                    <a href="claims.php?action=approved&claim_id=<?php echo $row['claim_id']; ?>"
+                    class="action-link action-approve" data-claim-id="<?php echo $row['claim_id']; ?>" data-action="approved">
+                        Approve
+                    </a> 
 
-                <a href="claims.php?action=rejected&claim_id=<?php echo $row['claim_id']; ?>"
-                class="action-link action-reject">
-                    Reject
-                </a>
+                    <a href="claims.php?action=rejected&claim_id=<?php echo $row['claim_id']; ?>"
+                    class="action-link action-reject" data-claim-id="<?php echo $row['claim_id']; ?>" data-action="rejected">
+                        Reject
+                    </a>
 
-            <?php } elseif ($row["status"] == "approved") { ?>
+                <?php } elseif ($row["status"] == "approved") { ?>
 
-                <a href="claims.php?action=rejected&claim_id=<?php echo $row['claim_id']; ?>"
-                class="action-link action-reject">
-                    Reject
-                </a>
+                    <a href="claims.php?action=rejected&claim_id=<?php echo $row['claim_id']; ?>"
+                    class="action-link action-reject" data-claim-id="<?php echo $row['claim_id']; ?>" data-action="rejected">
+                        Reject
+                    </a>
 
-            <?php } elseif ($row["status"] == "rejected") { ?>
+                <?php } elseif ($row["status"] == "rejected") { ?>
 
-                <a href="claims.php?action=approved&claim_id=<?php echo $row['claim_id']; ?>"
-                class="action-link action-approve">
-                    Approve
-                </a>
+                    <a href="claims.php?action=approved&claim_id=<?php echo $row['claim_id']; ?>"
+                    class="action-link action-approve" data-claim-id="<?php echo $row['claim_id']; ?>" data-action="approved">
+                        Approve
+                    </a>
 
+                <?php } ?>
+                </div>
+
+            </div>
 
             <?php } ?>
 
         </div>
-
-        <?php } ?>
-
     </div>
 
 <!-- Universal loading spinner -->
-<div id="spinner" class="spinner" style="display:none;"></div>
+<div id="spinner" class="spinner"></div>
 
 <!-- Universal footer -->
 <?php include "includes/footer.php"; ?>

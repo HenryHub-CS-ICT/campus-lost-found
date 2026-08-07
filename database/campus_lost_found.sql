@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 26, 2026 at 12:58 AM
+-- Generation Time: Aug 07, 2026 at 12:29 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -75,15 +75,12 @@ CREATE TABLE `claims` (
 --
 
 INSERT INTO `claims` (`claim_id`, `lost_id`, `found_id`, `claimant_id`, `message`, `status`, `created_at`) VALUES
-(4, NULL, 1, 1, 'has my fingerprint (smiles)', 'approved', '2026-06-08 11:23:04'),
-(6, NULL, 1, 2, 'Fingerprint on Tab Key matches mine.', 'rejected', '2026-06-08 12:40:41'),
 (7, NULL, 5, 1, '...', 'rejected', '2026-06-08 20:14:52'),
-(8, NULL, 4, 1, '///', 'approved', '2026-06-08 20:15:14'),
-(9, NULL, 1, 2, '...', 'rejected', '2026-06-08 23:11:35'),
 (11, NULL, 8, 2, '...', 'rejected', '2026-06-09 02:02:42'),
 (12, NULL, 6, 7, 'i just know', 'rejected', '2026-06-21 22:15:39'),
-(15, NULL, 14, 2, 'I KNOW', 'approved', '2026-06-25 18:59:25'),
-(16, NULL, 14, 2, '...', 'rejected', '2026-06-25 19:00:29');
+(21, NULL, 6, 8, 'i know my diya', 'approved', '2026-07-02 11:58:38'),
+(23, NULL, 3, 8, 'mine was also new', 'approved', '2026-07-02 12:01:21'),
+(25, NULL, 5, 7, 'I know it very well', 'pending', '2026-08-06 15:04:01');
 
 -- --------------------------------------------------------
 
@@ -109,20 +106,10 @@ CREATE TABLE `found_items` (
 --
 
 INSERT INTO `found_items` (`found_id`, `user_id`, `category_id`, `title`, `description`, `location`, `date_found`, `image`, `status`, `created_at`) VALUES
-(1, 1, 1, 'typewriter', 'vintage but slightly modernised', 'MPF', '2026-06-07', '1780875970_THISBL~1.JPE', 'claimed', '2026-06-07 23:46:10'),
-(3, 2, 4, 'Laptop case', 'canvas fabric; empty; GREEN & ORANGE STRAPS\r\n', 'C208', '2026-05-31', '1780948786_Tumi T Tech Civilian - Laptop Case.jpeg', '', '2026-06-08 19:59:46'),
-(4, 2, 1, 'Solar charger', 'new; resembles a briefcase; portable', 'E 111', '2026-06-04', '1780948949_Multi-Function Solar Charger.jpeg', '', '2026-06-08 20:02:29'),
-(5, 2, 2, 'Geometry ruler case', 'think of geometry; transparent colourless + transparent blue ', 'SICT Lab 2', '2026-06-05', '1780949291_Multi-Functional Geometric Ruler.jpeg', 'claimed', '2026-06-08 20:08:11'),
-(6, 2, 2, 'Diary', 'canvas coated cover with spiral binding', 'ST6', '2026-04-29', '1780950578_Whatever your future plans, Aryla Diary is with you😍🤗.jpeg', 'found', '2026-06-08 20:29:38'),
-(8, 1, 2, 'Geometric cutting tools', 'all yellow ', 'ST5', '2026-06-03', '1780951647_OLFA - Wikipedia.jpeg', 'claimed', '2026-06-08 20:47:27'),
-(10, 8, 1, 'Wristwatch', 'metallic with a dotted grid-like interceptional display', 'K209', '2026-06-09', '1782255687_download.jpeg', 'found', '2026-06-23 23:01:27'),
-(11, 8, 1, 'Wristwatch', 'metallic with a dotted grid-like interceptional display', 'K209', '2026-06-09', '1782255690_download.jpeg', 'found', '2026-06-23 23:01:30'),
-(12, 8, 1, 'Wristwatch', 'metallic with a dotted grid-like interceptional display', 'K209', '2026-06-09', '1782255694_download.jpeg', 'found', '2026-06-23 23:01:34'),
-(14, 8, 1, 'Wristwatch', 'metallic with a dotted grid-like interceptional display', 'K209', '2026-06-09', '1782255699_download.jpeg', 'claimed', '2026-06-23 23:01:39'),
-(16, 8, 1, 'Wristwatch', 'metallic with a dotted grid-like interceptional display', 'K209', '2026-06-09', '1782255703_download.jpeg', 'found', '2026-06-23 23:01:43'),
-(17, 8, 1, 'Wristwatch', 'metallic with a dotted grid-like interceptional display', 'K209', '2026-06-09', '1782255704_download.jpeg', 'found', '2026-06-23 23:01:44'),
-(20, 8, 1, 'Wristwatch', 'metallic with a dotted grid-like interceptional display', 'K209', '2026-06-09', '1782255707_download.jpeg', 'found', '2026-06-23 23:01:47'),
-(21, 8, 1, 'Wristwatch', 'metallic with a dotted grid-like interceptional display', 'K209', '2026-06-09', '1782255709_download.jpeg', 'found', '2026-06-23 23:01:49');
+(3, 2, 4, 'Laptop case', 'canvas fabric; empty; GREEN & ORANGE STRAPS\r\n', 'C208', '2026-05-31', '1780948786_Tumi T Tech Civilian - Laptop Case.jpeg', 'claimed', '2026-06-08 19:59:46'),
+(5, 2, 2, 'Geometry ruler case', 'think of geometry; transparent colourless + transparent blue ', 'SICT Lab 2', '2026-06-05', '1780949291_Multi-Functional Geometric Ruler.jpeg', 'found', '2026-06-08 20:08:11'),
+(6, 2, 2, 'Diary', 'canvas coated cover with spiral binding', 'ST6', '2026-04-29', '1780950578_Whatever your future plans, Aryla Diary is with you😍🤗.jpeg', 'claimed', '2026-06-08 20:29:38'),
+(8, 1, 2, 'Geometric cutting tools', 'all yellow ', 'ST5', '2026-06-03', '1780951647_OLFA - Wikipedia.jpeg', 'claimed', '2026-06-08 20:47:27');
 
 -- --------------------------------------------------------
 
@@ -152,20 +139,13 @@ INSERT INTO `lost_items` (`lost_id`, `user_id`, `category_id`, `title`, `descrip
 (7, 1, 1, 'GETAC Rugged Tablet', 'Rugged Tablet with no casing', 'C301', '2026-06-03', '1780866116_K120.jpeg', 'lost', '2026-06-07 21:01:56'),
 (11, 1, 1, 'Dell Latitude Rugged Tablet', 'Rugged Tablet with no additional casing', 'C301', '2026-06-02', '1780868924_Dell Latitude 12 Rugged Tablet Weathers the Worst of Storms.jpeg', 'lost', '2026-06-07 21:48:44'),
 (12, 1, 1, 'Portable external keyboard', 'separate foldable keyboard', 'C301', '2026-06-05', '1780869044_download (3).jpeg', 'lost', '2026-06-07 21:50:44'),
-(15, 1, 1, 'tactical flask', 'army green; metallic with plastic outing except the top', 'E 111', '2026-06-04', '1780870536_download (4).jpeg', 'lost', '2026-06-07 22:15:36'),
-(16, 1, 7, 'tactical rugged flask', 'army green; metallic with plastic outing except the top', 'E 111', '2026-06-04', '1780870551_download (4).jpeg', 'lost', '2026-06-07 22:15:51'),
 (17, 1, 4, 'travel back', 'black & new', 'NMH', '2026-06-07', '1780878449_Under Armour CORDURA Range Duffle.jpeg', 'lost', '2026-06-08 00:25:51'),
 (18, 2, 7, 'Wooden box', 'Vintage brown; portable size', 'ST4', '2026-06-07', '1780948373_download.jpeg', 'lost', '2026-06-08 19:52:53'),
 (19, 2, 5, 'Wallet', 'leather + metal', 'SNR Building outside', '2026-06-02', '1780948463_M1 Maverick Wallets.jpeg', 'lost', '2026-06-08 19:54:23'),
-(20, 2, 5, 'File folder', 'Thick; black; opens with zip; empty', 'SBE outside the main offices', '2026-06-03', '1780948542_CHAMPIONS Expanding File Folder w _ Mesh Bag,13 Pocket Accordion File Folder Document Organizer Expandable Zip File Folder w _ Zipper Closure _ Sticky Label.jpeg', 'lost', '2026-06-08 19:55:42'),
 (22, 1, 1, 'Portable printer', 'black & rectangular/tab-like', 'ST1', '2026-06-01', '1780949988_videoframe_618.png', 'lost', '2026-06-08 20:19:48'),
-(23, 2, 2, 'Diary', 'black; with network error print', 'K 209', '2026-06-02', '1780951260_download.jpeg', 'lost', '2026-06-08 20:41:00'),
 (24, 1, 1, 'MSamsung mini thermal printer', 'black with brand name on top; small & portable', 'ST2', '2026-06-02', '1780951495_Hp sprocket portable printer.jpeg', 'lost', '2026-06-08 20:44:55'),
 (25, 2, 1, 'Wristwatch', 'Skeleton wristwatch', 'C208', '2026-06-16', '1782252157_download (2).jpeg', 'lost', '2026-06-23 22:02:37'),
-(28, 8, 1, 'Wristwatch', 'Square; alphabetical natural language display', 'C208', '2026-06-22', '1782255538_Such a neat gadget!.jpeg', 'lost', '2026-06-23 22:58:58'),
-(32, 8, 1, 'Wristwatch', 'Square; alphabetical natural language display', 'C208', '2026-06-22', '1782255550_Such a neat gadget!.jpeg', 'lost', '2026-06-23 22:59:10'),
-(33, 8, 1, 'Wristwatch', 'Square; alphabetical natural language display', 'C208', '2026-06-22', '1782255558_Such a neat gadget!.jpeg', 'lost', '2026-06-23 22:59:18'),
-(34, 8, 1, 'Wristwatch', 'Square; alphabetical natural language display', 'C208', '2026-06-22', '1782255561_Such a neat gadget!.jpeg', 'lost', '2026-06-23 22:59:21');
+(42, 7, 16, 'torch', 'black & heavy; powerful beam', 'K209', '2026-07-27', '1786028509_WUBEN® Flashlights - Official Website _ LED Lighting Solutions.jpeg', 'lost', '2026-08-06 15:01:49');
 
 -- --------------------------------------------------------
 
@@ -189,10 +169,10 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`user_id`, `fullname`, `email`, `password`, `role`, `created_at`) VALUES
 (1, 'Owen', 'owen@gmail.com', '$2y$10$NS0D0MMOD4x3RM47xUhSFO1Gm1xEYtf7A5b7EqSld8Nlg4HXkHTrm', 'student', '2026-06-07 17:02:51'),
 (2, 'Mason', 'mason@gmail.com', '$2y$10$B/VkwIr8Gm6bWSQcHWwtb.hWF2A4B/vnBR2np6m85GhKnN6iNR5gO', 'student', '2026-06-08 12:37:38'),
-(3, 'Super Admin', 'superadmin@gmail.com', '$2y$10$2fYpYOFUVdtv4uivOA/89.Gw/xiASxmDYZdJzMOVjTmfhqElQFB6a', 'super_admin', '2026-06-16 13:57:16'),
+(3, 'Super Admin', 'superadmin@gmail.com', '$2y$10$Vqcgp2eKodoOgqbZdPx/9OvR4QY1WsEP/7os9J0pUT9x8WwGdhoeO', 'super_admin', '2026-06-16 13:57:16'),
 (4, 'Milan', 'milan@gmail.com', '$2y$10$gceCmMZjpUkQ3w/wXEdT1e2/F8tHaBBSqn7EU9VOS7ENVkWv/Bc.u', 'admin', '2026-06-19 17:11:30'),
-(5, 'Roman', 'roman@gmail.com', '$2y$10$QztigPqM4z7jVZkRqQOoSuhBRPceVx9F2ZpGFxzghCCva8zT40Wdm', 'admin', '2026-06-21 21:45:48'),
-(6, 'Dean', 'dean@gmail.com', '$2y$10$xi0sV9UEyQIXCAHuYq0EqupNjjl7nVce9L48qopRIshhBL.h5HNpi', 'student', '2026-06-21 21:52:19'),
+(5, 'Roman', 'roman@gmail.com', '$2y$10$QztigPqM4z7jVZkRqQOoSuhBRPceVx9F2ZpGFxzghCCva8zT40Wdm', 'student', '2026-06-21 21:45:48'),
+(6, 'Dean', 'dean@gmail.com', '$2y$10$xi0sV9UEyQIXCAHuYq0EqupNjjl7nVce9L48qopRIshhBL.h5HNpi', 'admin', '2026-06-21 21:52:19'),
 (7, 'Chelsea', 'chelsea@gmail.com', '$2y$10$0wBxXF4v5Lu9UlNUdmLYOuu15WhDWCte2QwXKKBUqFvQQGrknMcKe', 'student', '2026-06-21 21:56:25'),
 (8, 'Drea', 'drea@gmail.com', '$2y$10$lvLCVEmwfDYhPLVeYj.dheBiANbtutG6RakW8qyTy5851jkGMeQoi', 'student', '2026-06-21 23:39:50'),
 (9, 'Andrea', 'andrea@gmail.com', '$2y$10$SnrobMhJ3uVmE4.PLemX2ec8N0J4X9UAGHnLc9L7sZmWW7aAo2w/S', 'student', '2026-06-22 23:31:26');
@@ -254,19 +234,19 @@ ALTER TABLE `categories`
 -- AUTO_INCREMENT for table `claims`
 --
 ALTER TABLE `claims`
-  MODIFY `claim_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `claim_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
 
 --
 -- AUTO_INCREMENT for table `found_items`
 --
 ALTER TABLE `found_items`
-  MODIFY `found_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `found_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT for table `lost_items`
 --
 ALTER TABLE `lost_items`
-  MODIFY `lost_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
+  MODIFY `lost_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=43;
 
 --
 -- AUTO_INCREMENT for table `users`

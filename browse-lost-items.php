@@ -61,75 +61,108 @@ $count->bind_param("is", $user_id, $term);
 $count->execute();
 
 $total = $count->get_result()->fetch_assoc()["total"];
-
 $pages = ceil($total / $limit);
 
+if (isset($_GET["ajax"])) {
+    ?>
+    <div id="ajax-container">
+        <div class="items-grid">
+            <?php if ($items->num_rows === 0) { ?>
+                <p class="no-results">No lost items match your search.</p>
+            <?php } ?>
+            <?php while ($row = $items->fetch_assoc()) { ?>
+            <div class="item-card searchable-card">
+                <h3><?php echo htmlspecialchars($row["title"]); ?></h3>
+                <p><strong>Posted by:</strong> <?php echo htmlspecialchars($row["fullname"]); ?></p>
+                <?php if (!empty($row["image"])) { ?>
+                    <img src="uploads/<?php echo $row["image"]; ?>" width="150" alt="Item Image">
+                <?php } ?>
+                <p><?php echo htmlspecialchars($row["description"]); ?></p>
+                <p>Location: <?php echo htmlspecialchars($row["location"]); ?></p>
+                <p>Date Lost: <?php echo htmlspecialchars($row["date_lost"]); ?></p>
+            </div>
+            <?php } ?>
+        </div>
+
+        <div class="pagination">
+        <?php for ($i = 1; $i <= $pages; $i++) { ?>
+            <a href="?search=<?php echo urlencode($search); ?>&page=<?php echo $i; ?>" class="<?php echo $page == $i ? 'active' : ''; ?>">
+                <?php echo $i; ?>
+            </a>
+        <?php } ?>
+        </div>
+    </div>
+    <?php
+    exit();
+}
 ?>
-
-
 
 <!-- Universal header -->
 <?php include "includes/header.php"; ?>
 
     <h1>Browse Lost Items</h1>
 
-    <form method="GET">
+    <form method="GET" class="search-form">
         <input type="text" name="search"
             placeholder="Search lost items..."
-            value="<?php echo $_GET['search'] ?? ''; ?>">
+            value="<?php echo htmlspecialchars($_GET['search'] ?? ''); ?>">
         <button type="submit">Search</button>
     </form>
 
-    <div class="items-grid">
-
-        <?php while ($row = $items->fetch_assoc()) { ?>
-
-        <div class="item-card">
-
-            <h3><?php echo $row["title"]; ?></h3>
-
-            <p>
-                <strong>Posted by:</strong>
-                <?php echo htmlspecialchars($row["fullname"]); ?>
-            </p>
-
-            <?php if (!empty($row["image"])) { ?>
-                <img src="uploads/<?php echo $row["image"]; ?>" width="150">
+    <div id="ajax-container">
+        <div class="items-grid">
+            <?php if ($items->num_rows === 0) { ?>
+                <p class="no-results">No lost items match your search.</p>
             <?php } ?>
+            <?php while ($row = $items->fetch_assoc()) { ?>
 
-            <p><?php echo $row["description"]; ?></p>
+            <div class="item-card searchable-card">
 
-            <p>
-                Location:
-                <?php echo $row["location"]; ?>
-            </p>
+                <h3><?php echo htmlspecialchars($row["title"]); ?></h3>
 
-            <p>
-                Date Lost:
-                <?php echo $row["date_lost"]; ?>
-            </p>
+                <p>
+                    <strong>Posted by:</strong>
+                    <?php echo htmlspecialchars($row["fullname"]); ?>
+                </p>
+
+                <?php if (!empty($row["image"])) { ?>
+                    <img src="uploads/<?php echo $row["image"]; ?>" width="150" alt="Item Image">
+                <?php } ?>
+
+                <p><?php echo htmlspecialchars($row["description"]); ?></p>
+
+                <p>
+                    Location:
+                    <?php echo htmlspecialchars($row["location"]); ?>
+                </p>
+
+                <p>
+                    Date Lost:
+                    <?php echo htmlspecialchars($row["date_lost"]); ?>
+                </p>
+
+            </div>
+
+            <?php } ?>
 
         </div>
 
+        <!-- Pagination Links -->
+        <div class="pagination">
+
+        <?php for ($i = 1; $i <= $pages; $i++) { ?>
+
+            <a href="?search=<?php echo urlencode($search); ?>&page=<?php echo $i; ?>" class="<?php echo $page == $i ? 'active' : ''; ?>">
+                <?php echo $i; ?>
+            </a>
+
         <?php } ?>
 
-    </div>
-
-    <!-- Pagination Links -->
-    <div class="pagination">
-
-    <?php for ($i = 1; $i <= $pages; $i++) { ?>
-
-        <a href="?page=<?php echo $i; ?>">
-            <?php echo $i; ?>
-        </a>
-
-    <?php } ?>
-
+        </div>
     </div>
 
 <!-- Universal loading spinner -->
-<div id="spinner" class="spinner" style="display:none;"></div>
+<div id="spinner" class="spinner"></div>
 
 <!-- Universal footer -->
 <?php include "includes/footer.php"; ?>

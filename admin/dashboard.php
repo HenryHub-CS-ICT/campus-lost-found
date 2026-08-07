@@ -72,18 +72,16 @@ $claims =
 <nav>
 <div class="dashboard-actions">
     <a href="manage-lost-items.php" class="dashboard-link">Manage Lost Items</a>
-    <a href="manage-found-items.php" class="dashboard-link">Manage Found Items</a><br>
+    <a href="manage-found-items.php" class="dashboard-link">Manage Found Items</a>
     <a href="manage-claims.php" class="dashboard-link">Manage Claims</a>
     <a href="users.php" class="dashboard-link">Manage Users</a>
 </div>
 </nav>
 
-<br>
-
-<hr><br><hr>
+<hr>
 
 <!-- Universal loading spinner -->
-<div id="spinner" class="spinner" style="display:none;"></div>
+<div id="spinner" class="spinner"></div>
 
 <!-- Universal footer -->
 <?php include "../includes/footer.php"; ?>

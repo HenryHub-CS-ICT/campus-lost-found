@@ -43,11 +43,43 @@ $countQuery = $conn->prepare("
 $countQuery->bind_param("s", $term);
 $countQuery->execute();
 $total = $countQuery->get_result()->fetch_assoc()["total"];
-
 $pages = ceil($total / $limit);
 
-?>
+if (isset($_GET["ajax"])) {
+    ?>
+    <div id="ajax-container">
+        <div class="items-grid">
+            <?php if ($found->num_rows === 0) { ?>
+                <p class="no-results">No found items match your search.</p>
+            <?php } ?>
+            <?php while ($row = $found->fetch_assoc()) { ?>
+            <div class="item-card searchable-card" id="found-card-<?php echo $row['found_id']; ?>">
+                <h3><?php echo htmlspecialchars($row["title"]); ?></h3>
+                <?php if (!empty($row["image"])) { ?>
+                    <img src="../uploads/<?php echo $row["image"]; ?>" width="150" alt="Item Image">
+                <?php } ?>
+                <p>Posted by: <?php echo htmlspecialchars($row["fullname"]); ?></p>
+                <p><?php echo htmlspecialchars($row["description"]); ?></p>
+                <a href="delete-item.php?type=found&id=<?php echo $row['found_id']; ?>" 
+                    class="action-link action-delete" data-type="found" data-id="<?php echo $row['found_id']; ?>">
+                    Delete
+                </a>
+            </div>
+            <?php } ?>
+        </div>
 
+        <div class="pagination">
+        <?php for ($i = 1; $i <= $pages; $i++) { ?>
+            <a href="?search=<?php echo urlencode($search); ?>&page=<?php echo $i; ?>" class="<?php echo $page == $i ? 'active' : ''; ?>">
+                <?php echo $i; ?>
+            </a>
+        <?php } ?>
+        </div>
+    </div>
+    <?php
+    exit();
+}
+?>
 
 <!-- Universal header -->
 <?php include "../includes/header.php"; ?>
@@ -57,58 +89,61 @@ $pages = ceil($total / $limit);
 <h2>Found Items</h2>
 
 <!-- Search box -->
-<form method="GET">
+<form method="GET" class="search-form">
     <input
         type="text"
         name="search"
         placeholder="Search items..."
-        value="<?php echo $_GET['search'] ?? ''; ?>">
+        value="<?php echo htmlspecialchars($_GET['search'] ?? ''); ?>">
     <button type="submit">Search</button>
 </form>
 
-<div class="items-grid">
-
-    <?php while ($row = $found->fetch_assoc()) { ?>
-
-    <div class="item-card searchable-card">
-
-        <h3><?php echo $row["title"]; ?></h3>
-
-        <?php if (!empty($row["image"])) { ?> <!-- Notice: ../uploads/ -->
-            <img src="../uploads/<?php echo $row["image"]; ?>" width="150">
+<div id="ajax-container">
+    <div class="items-grid">
+        <?php if ($found->num_rows === 0) { ?>
+            <p class="no-results">No found items match your search.</p>
         <?php } ?>
+        <?php while ($row = $found->fetch_assoc()) { ?>
 
-        <p>Posted by: <?php echo htmlspecialchars($row["fullname"]); ?></p>
+        <div class="item-card searchable-card" id="found-card-<?php echo $row['found_id']; ?>">
 
-        <p><?php echo $row["description"]; ?></p>
+            <h3><?php echo htmlspecialchars($row["title"]); ?></h3>
 
-        <a href="delete-item.php?type=found&id=<?php echo $row['found_id']; ?>" 
-            class="action-link action-delete">
-            Delete
-        </a>
+            <?php if (!empty($row["image"])) { ?>
+                <img src="../uploads/<?php echo $row["image"]; ?>" width="150" alt="Item Image">
+            <?php } ?>
+
+            <p>Posted by: <?php echo htmlspecialchars($row["fullname"]); ?></p>
+
+            <p><?php echo htmlspecialchars($row["description"]); ?></p>
+
+            <a href="delete-item.php?type=found&id=<?php echo $row['found_id']; ?>" 
+                class="action-link action-delete" data-type="found" data-id="<?php echo $row['found_id']; ?>">
+                Delete
+            </a>
+
+        </div>
+
+        <?php } ?>
 
     </div>
 
+    <!-- Pagination Links -->
+    <div class="pagination">
+
+    <?php for ($i = 1; $i <= $pages; $i++) { ?>
+
+        <a href="?search=<?php echo urlencode($search); ?>&page=<?php echo $i; ?>" class="<?php echo $page == $i ? 'active' : ''; ?>">
+            <?php echo $i; ?>
+        </a>
+
     <?php } ?>
 
+    </div>
 </div>
-
-<!-- Pagination Links -->
-<div class="pagination">
-
-<?php for ($i = 1; $i <= $pages; $i++) { ?>
-
-    <a href="?search=<?php echo $search; ?>&page=<?php echo $i; ?>">
-        <?php echo $i; ?>
-    </a>
-
-<?php } ?>
-
-</div>
-
 
 <!-- Universal loading spinner -->
-<div id="spinner" class="spinner" style="display:none;"></div>
+<div id="spinner" class="spinner"></div>
 
 <!-- Universal footer -->
 <?php include "../includes/footer.php"; ?>

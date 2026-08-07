@@ -79,20 +79,20 @@ $claims_count = $conn->query("
         <a href="found-items.php" class="dashboard-link">Report Found Items</a>
         <a href="browse-found-items.php" class="dashboard-link">Browse Found Items</a>
         <a href="browse-lost-items.php" class="dashboard-link">Browse Lost Items</a>
-        <a href="claims.php" class="dashboard-link"> <!-- pending claims notifications badge -->
+        <a href="claims.php" class="dashboard-link"> 
             Claims
-            <span class="badge" id="claim-count"></span>
+            <span class="badge" id="claim-count"></span> <!-- pending claims notifications badge -->
         </a>
-        <a href="my-claims.php" class="dashboard-link">My Claims</a><br>
-        <a href="profile.php" class="dashboard-link">Profile</a><br>
+        <a href="my-claims.php" class="dashboard-link">My Claims</a>
+        <a href="profile.php" class="dashboard-link">Profile</a>
         <a href="logout.php" class="dashboard-link">Logout</a>
     </nav>
     </div>
 
-    <hr><br><hr>
+    <hr>
 
 <!-- Universal loading spinner -->
-<div id="spinner" class="spinner" style="display:none;"></div>
+<div id="spinner" class="spinner"></div>
 
 <!-- Universal footer -->
 <?php include "includes/footer.php"; ?>

@@ -21,6 +21,12 @@ if (isset($_GET["delete"])) {
     $stmt->bind_param("ii", $lost_id, $user_id);
     $stmt->execute();
 
+    if (isset($_GET["ajax"])) {
+        header('Content-Type: application/json');
+        echo json_encode(["status" => "success", "message" => "Item deleted", "id" => $lost_id, "type" => "lost"]);
+        exit();
+    }
+
     header("Location: lost-items.php");
     exit();
 }
@@ -188,7 +194,7 @@ $categories = $conn->query("
         
         <input type="file" id="image" name="image" accept="image/*">
         <br>
-        <img id="preview" style="width: 150px; display: none;">
+        <img id="preview" class="image-preview">
         <br>
 
         <button type="submit">
@@ -217,16 +223,16 @@ $categories = $conn->query("
 
     echo "<div class='items-grid'>";
     while ($row = $result->fetch_assoc()) {
-        echo "<div class='item-card'>";
-        echo "<h3>" . $row["title"] . "</h3>";
+        echo "<div class='item-card' id='lost-card-" . $row["lost_id"] . "'>";
+        echo "<h3>" . htmlspecialchars($row["title"]) . "</h3>";
         if (!empty($row["image"])) {
-            echo "<img src='uploads/" . $row["image"] . "' width='150'>";
+            echo "<img src='uploads/" . $row["image"] . "' alt='Item Image'>";
         }
-        echo "<p>" . $row["description"] . "</p>";
-        echo "<p>Location: " . $row["location"] . "</p>";
-        echo "<p>Date: " . $row["date_lost"] . "</p>";
+        echo "<p>" . htmlspecialchars($row["description"]) . "</p>";
+        echo "<p>Location: " . htmlspecialchars($row["location"]) . "</p>";
+        echo "<p>Date: " . htmlspecialchars($row["date_lost"]) . "</p>";
         echo "<a href='lost-items.php?edit=" . $row["lost_id"] . "' class='action-link action-edit'>Edit</a> ";
-        echo "<a href='lost-items.php?delete=" . $row["lost_id"] . "' class='action-link action-delete'>Delete</a>";
+        echo "<a href='lost-items.php?delete=" . $row["lost_id"] . "' class='action-link action-delete' data-type='lost' data-id='" . $row["lost_id"] . "'>Delete</a>";
         echo "</div>"; 
     }
     echo "</div>";
@@ -234,7 +240,7 @@ $categories = $conn->query("
     
 
 <!-- Universal loading spinner -->
-<div id="spinner" class="spinner" style="display:none;"></div>
+<div id="spinner" class="spinner"></div>
 
 <!-- Universal footer -->
 <?php include "includes/footer.php"; ?>

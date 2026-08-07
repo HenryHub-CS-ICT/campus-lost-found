@@ -55,14 +55,9 @@ if (isset($_SESSION["user_id"])) {
 
     </div>
 
-    <br>
-    <br>
-    <br>
-    <br>
-    <br>
 
 <!-- Universal loading spinner -->
-<div id="spinner" class="spinner" style="display:none;"></div>
+<div id="spinner" class="spinner"></div>
 
 <!-- Universal footer -->
 <?php include "includes/footer.php"; ?>

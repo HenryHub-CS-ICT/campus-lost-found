@@ -7,7 +7,7 @@
 
 </footer>
 
-    </main> <!-- From header --> 
+     </main> <!-- From header --> 
 </div> <!-- From header -->
 
 <!-- Image modal -->
@@ -19,7 +19,13 @@
 
 </div>
 
-<script src="/campus-lost-found/assets/js/script.js"></script>
+<?php if (!isset($_SESSION["user_id"])) { ?>
+
+    </main>
+
+<?php } ?>
+
+<script src="/campus-lost-found/assets/js/script.js?v=<?php echo time(); ?>"></script>
 
 </body>
 </html>

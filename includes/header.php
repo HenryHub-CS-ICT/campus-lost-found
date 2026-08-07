@@ -7,7 +7,7 @@
         <?php echo $page_title ?? "Campus Lost & Found"; ?>
     </title>
 
-    <link rel="stylesheet" href="/campus-lost-found/assets/css/style.css">
+    <link rel="stylesheet" href="/campus-lost-found/assets/css/style.css?v=<?php echo time(); ?>">
 </head>
 <body>
 
@@ -18,9 +18,11 @@
 
         <aside class="sidebar">
 
-            <button id="sidebarToggle">☰</button>
-            
-            <h2 class="logo">Campus L&F</h2>
+            <div class="sidebar-header">
+                <button id="sidebarToggle" class="icon-btn" title="Toggle Sidebar">☰</button>
+                <h2 class="logo">Campus L&F</h2>
+                <button id="themeToggle" class="theme-toggle-btn icon-btn" title="Toggle Dark/Light Mode">🌙</button>
+            </div>
 
             <nav class="sidebar-nav">
 
@@ -135,5 +137,7 @@
             <h1>Campus Lost & Found</h1>
 
         </header>
+
+            <main class="guest-main">
 
     <?php } ?>
